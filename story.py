@@ -51,6 +51,25 @@ def exploreFortress():
         print("Invalid choice. Try again.")
         exploreFortress()
 
+# Leave Fortress - Bird | Caverns
+def leaveFortress():
+    saveOutcome("Left the fortress...")
+    # Narrative
+    print("You exit into a forest. A large bird sits perched on a rock...")
+    print("Opposite of the bird looks like a path down")
+    # Decision
+    choice = input("Do you approach the bird or follow the path? (bird/path): ").lower()
+    # Choice/Outcome Handling
+    if choice == "bird":
+        print("You chose to approach the bird...")
+        bird()
+    elif choice == "path":
+        print("You chose to follow the path...")
+        path()
+    else:
+        print("Invalid choice. Try again.")
+        leaveFortress()
+
 # Armory - Stairs | Gate
 def armory():
     saveOutcome("Decided to plunder the armory...")
@@ -90,6 +109,52 @@ def talkToMan():
     else:
         print("Invalid choice. Try again.")
         talkToMan()
+    
+# Approach Bird - Fall | Return
+def bird():
+    saveOutcome("Decided to approach the bird...")
+    # Narrative
+    print("While approaching the bird, the large mounds of bones and skeletons become apparent...")
+    # Decision
+    choice = input("Do you proceed to the bird or turn back? (proceed/return): ").lower()
+    # Choice/Outcome Handling
+    if choice == "proceed":
+        print("You chose to proceed to the bird...")
+        print("While approaching the bird, the ground caves in and you fall into a room with a man.")
+        talkToMan()
+    elif choice == "return":
+        print("You chose to turn back...")
+        turnBack()
+    else:
+        print("Invalid choice. Try again.")
+        bird()
+
+# Path - Turn back
+def path():
+    saveOutcome("Decided to descend the path...")
+    # Narrative
+    print("While descending the path, you find yourself approaching a cavern full of monsters...")
+    print("The caverns are too dangerous and you turn back...")
+    turnBack()
+
+# Turn Back - Mountain | River
+def turnBack():
+    saveOutcome("Decided to turn back...")
+    # Narrative
+    print("You turn back and notice a bridge...")
+    print("You cross tha bridge and see a mountain and a river...")
+    # Decision
+    choice = input("Do you approach the mountain or the river? (mountain/river): ").lower()
+    # Choice/Outcome Handling
+    if choice == "mountain":
+        print("You chose to approach the mountain...")
+        mountain()
+    elif choice == "river":
+        print("You chose to approach the river...")
+        river()
+    else:
+        print("Invalid choice. Try again.")
+        turnBack()
 
 # Stairs Ending
 def stairs():
@@ -140,9 +205,6 @@ def listen():
     print("You use the secret passage to find your way out of the fortress...")
     saveOutcome("Escaped the fortress with the gold")
     readOutcomes()
-
-def leaveFortress():
-    saveOutcome("Left the fortress")
 
 def saveOutcome(outcome):
     with open("adventure_outcomes.txt", "a") as file:
