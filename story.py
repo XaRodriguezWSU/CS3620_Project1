@@ -156,6 +156,53 @@ def turnBack():
         print("Invalid choice. Try again.")
         turnBack()
 
+# River - Up | Down
+def river():
+    saveOutcome("Decided to go to the river...")
+    # Narrative
+    print("At the river there is a man in a boat rowing down stream...")
+    print("The man offers to take you down the river...")
+    print("But not up")
+    # Decision
+    choice = input("Do you join the man or swim upstream? (join/swim): ").lower()
+    # Choice/Outcome Handling
+    if choice == "join":
+        print("You chose to join the man...")
+        joinMan()
+    elif choice == "swim":
+        print("You chose to swim upstream...")
+        swim()
+    else:
+        print("Invalid choice. Try again.")
+        river()
+    
+# Join Man Ending
+def joinMan():
+    saveOutcome("Decided to join the man...")
+    # Narrative
+    print("You join the man and he takes you down the river...")
+    print("The river drops in a waterfall that leads to the cavern...")
+    print("You are ill equipped and the caverns are too dangerous...")
+    saveOutcome("You died in the caverns")
+    readOutcomes()
+
+# Swim Ending
+def swim():
+    saveOutcome("Decided to swim upstream...")
+    # Narrative
+    print("You attempt to swim upstream, but the current is too strong...")
+    print("You are swept away and eventually drown in the river...")
+    saveOutcome("Died in the river")
+    readOutcomes()
+
+# Mountain Ending
+def mountain():
+    saveOutcome("Decided to go to the mountain...")
+    # Narrative
+    print("You climb the mountain to find a small village where you rest...")
+    saveOutcome("Found a village at the mountain")
+    readOutcomes()
+
 # Stairs Ending
 def stairs():
     saveOutcome("Ascended the stairs...")
