@@ -46,7 +46,7 @@ def exploreFortress():
         armory()
     elif choice == "man":
         print("You chose to speak to the man...")
-        nextDecision()
+        talkToMan()
     else:
         print("Invalid choice. Try again.")
         exploreFortress()
@@ -72,7 +72,26 @@ def armory():
         print("Invalid choice. Try again.")
         armory()
 
-# Stairs
+# Talk to Man - Steal | Listen
+def talkToMan():
+    saveOutcome("Spoke to the man...")
+    # Narrative
+    print("The man is very weak and begins telling you about his long journey...")
+    print("You notice that he is holding a small bag of gold...")
+    # Decision
+    choice = input("Do you steal the gold or listen to the man? (steal/listen): ").lower()
+    # Choice/Outcome Handling
+    if choice == "steal":
+        print("You chose to steal the gold...")
+        steal()
+    elif choice == "listen":
+        print("You chose to listen to the man...")
+        listen()
+    else:
+        print("Invalid choice. Try again.")
+        talkToMan()
+
+# Stairs Ending
 def stairs():
     saveOutcome("Ascended the stairs...")
     # Narrative
@@ -86,7 +105,7 @@ def stairs():
         print("Without a weapon, you are easily defeated by the beast and die in the courtyard...")
         saveOutcome("Died in the courtyard")
 
-# Gate
+# Gate Ending
 def gate():
     saveOutcome("Pushed open the gate...")
     # Narrative
@@ -100,11 +119,29 @@ def gate():
         print("Without a weapon, you are easily defeated by the beast and die in the courtyard...")
         saveOutcome("Died in the courtyard")
 
+# Steal Ending
+def steal():
+    saveOutcome("Decided to steal the gold...")
+    # Narrative
+    print("You attempt to steal the gold, but the man notices...")
+    print("The man, in a fit of rage, attacks you...")
+    print("You try to fight back, but the man is a wizard and you are defeated...")
+    saveOutcome("Died to the wizard")
+
+# Listen Ending
+def listen():
+    saveOutcome("Decided to listen to the man...")
+    # Narrative
+    print("You listen to the man's story and learn about the fortress's history...")
+    print("The man, grateful for your kindness, reveals a secret passage and gives you his gold...")
+    print("You use the secret passage to find your way out of the fortress...")
+    saveOutcome("Escaped the fortress with the gold")
+
 def leaveFortress():
     saveOutcome("Left the fortress")
 
 def saveOutcome(outcome):
-    with open("adventure_outcomes.txt", "w") as file:
+    with open("adventure_outcomes.txt", "a") as file:
         file.write(outcome + "\n")
 
 def readOutcomes():
