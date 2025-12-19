@@ -104,6 +104,7 @@ def stairs():
     else:
         print("Without a weapon, you are easily defeated by the beast and die in the courtyard...")
         saveOutcome("Died in the courtyard")
+    readOutcomes()
 
 # Gate Ending
 def gate():
@@ -118,6 +119,7 @@ def gate():
     else:
         print("Without a weapon, you are easily defeated by the beast and die in the courtyard...")
         saveOutcome("Died in the courtyard")
+    readOutcomes()
 
 # Steal Ending
 def steal():
@@ -127,6 +129,7 @@ def steal():
     print("The man, in a fit of rage, attacks you...")
     print("You try to fight back, but the man is a wizard and you are defeated...")
     saveOutcome("Died to the wizard")
+    readOutcomes()
 
 # Listen Ending
 def listen():
@@ -136,6 +139,7 @@ def listen():
     print("The man, grateful for your kindness, reveals a secret passage and gives you his gold...")
     print("You use the secret passage to find your way out of the fortress...")
     saveOutcome("Escaped the fortress with the gold")
+    readOutcomes()
 
 def leaveFortress():
     saveOutcome("Left the fortress")
@@ -146,6 +150,7 @@ def saveOutcome(outcome):
 
 def readOutcomes():
     with open("adventure_outcomes.txt", "r") as file:
+        print("\nAdventure Outcomes:")
         print(file.read())
 
 startAdventure()
